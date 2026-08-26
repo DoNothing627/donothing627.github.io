@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng Video Cá Nhân</title>
+<meta name="tiktok-developers-site-verification" content="FqyjVqw4kA4RF6hzohelbtNi2Cp07Q4r" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #F3F5F7;
+    --surface: #FFFFFF;
+    --text: #1B222C;
+    --muted: #5B6472;
+    --border: #D8DEE4;
+    --accent: #2F6F5E;
+    --accent-soft: #E4EFEC;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12161C;
+      --surface: #171C23;
+      --text: #E7EAEE;
+      --muted: #8891A0;
+      --border: #2A313B;
+      --accent: #5CB89A;
+      --accent-soft: #1B2B27;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12161C;
+    --surface: #171C23;
+    --text: #E7EAEE;
+    --muted: #8891A0;
+    --border: #2A313B;
+    --accent: #5CB89A;
+    --accent-soft: #1B2B27;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+  }
+  .nav-app {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-right: auto;
+  }
+  .nav a {
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+  .nav a:hover { color: var(--accent); }
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  header.hero {
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 12px;
+  }
+  h1.title {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    line-height: 1.15;
+    margin: 0 0 12px;
+    text-wrap: balance;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  section.doc { margin-bottom: 72px; scroll-margin-top: 76px; }
+  section.doc:last-of-type { margin-bottom: 0; }
+
+  .doc-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  h2.doc-title {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    margin: 0;
+  }
+  .doc-meta {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  article h3 {
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin: 32px 0 10px;
+  }
+  article h3:first-child { margin-top: 0; }
+  article p { margin: 0 0 14px; max-width: 68ch; }
+  article ul { margin: 0 0 14px; padding-left: 1.2em; max-width: 66ch; }
+  article li { margin-bottom: 6px; }
+  article strong { color: var(--text); }
+
+  .callout {
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+    border-radius: 4px;
+    padding: 16px 18px;
+    margin: 20px 0;
+    font-size: 0.94rem;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+
+  code {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.88em;
+    background: var(--accent-soft);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+  }
+
+  footer {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 24px 56px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  footer .mono { font-family: "IBM Plex Mono", monospace; }
+
+  @media (max-width: 480px) {
+    .nav-inner { flex-wrap: wrap; row-gap: 6px; }
+    main { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <span class="nav-app">ĐĂNG VIDEO CÁ NHÂN</span>
+    <a href="#terms">Điều khoản</a>
+    <a href="#privacy">Quyền riêng tư</a>
+  </div>
+</div>
+
+<main>
+  <header class="hero">
+    <p class="eyebrow">Tài liệu pháp lý</p>
+    <h1 class="title">Điều khoản dịch vụ &amp; Chính sách quyền riêng tư</h1>
+    <p class="hero-sub">Áp dụng cho ứng dụng <strong>Đăng video cá nhân</strong> — công cụ cá nhân dùng TikTok Content Posting API để tự động dựng và đăng video lên đúng một tài khoản TikTok do chủ ứng dụng sở hữu.</p>
+  </header>
+
+  <section class="doc" id="terms">
+    <div class="doc-head">
+      <h2 class="doc-title">Điều khoản dịch vụ</h2>
+      <span class="doc-meta">Cập nhật 26/08/2026</span>
+    </div>
+    <article>
+      <h3>Phạm vi</h3>
+      <p><strong>Đăng video cá nhân</strong> là công cụ nội bộ, không thương mại, được phát triển và vận hành bởi một cá nhân duy nhất để tự động hoá việc tạo và đăng nội dung video lên tài khoản TikTok của chính người đó. Ứng dụng không được cung cấp cho bên thứ ba và không có người dùng nào khác ngoài chủ sở hữu.</p>
+
+      <h3>Cách hoạt động</h3>
+      <ul>
+        <li>Ứng dụng đọc ảnh/video do chủ sở hữu tự cung cấp từ một thư mục cục bộ trên máy của họ.</li>
+        <li>Dựng thành video hoàn chỉnh (ghép ảnh, thêm nhạc/hashtag theo xu hướng công khai trên TikTok).</li>
+        <li>Dùng TikTok Content Posting API (được cấp quyền qua OAuth 2.0) để đăng video đó lên tài khoản TikTok của chủ sở hữu.</li>
+      </ul>
+
+      <div class="callout">
+        <p>Ứng dụng không tự động repost, chỉnh sửa hay đăng nội dung của bất kỳ tài khoản TikTok nào khác ngoài tài khoản đã cấp quyền OAuth cho app.</p>
+      </div>
+
+      <h3>Trách nhiệm nội dung</h3>
+      <p>Chủ sở hữu chịu hoàn toàn trách nhiệm về nội dung được đăng, bao gồm việc đảm bảo mình có đầy đủ quyền sử dụng, phân phối ảnh/video đầu vào và tuân thủ Điều khoản sử dụng của TikTok.</p>
+
+      <h3>Giới hạn bảo đảm</h3>
+      <p>Ứng dụng được cung cấp "nguyên trạng", không có bảo đảm về tính sẵn sàng hay không lỗi. Chủ sở hữu có thể ngừng vận hành, thay đổi, hoặc xoá ứng dụng bất kỳ lúc nào mà không cần báo trước, vì đây là công cụ cá nhân.</p>
+    </article>
+  </section>
+
+  <section class="doc" id="privacy">
+    <div class="doc-head">
+      <h2 class="doc-title">Chính sách quyền riêng tư</h2>
+      <span class="doc-meta">Cập nhật 26/08/2026</span>
+    </div>
+    <article>
+      <h3>Dữ liệu được xử lý</h3>
+      <ul>
+        <li><strong>Access token &amp; refresh token của TikTok</strong> — nhận được qua luồng OAuth 2.0 sau khi chủ sở hữu tự đăng nhập và bấm "Cho phép" trên trang của TikTok. Không có mật khẩu TikTok nào được ứng dụng lưu trữ hay truy cập.</li>
+        <li><strong>Ảnh/video đầu vào</strong> — do chính chủ sở hữu cung cấp, dùng để dựng video.</li>
+        <li><strong>Dữ liệu xu hướng TikTok (hashtag, âm thanh phổ biến)</strong> — chỉ đọc từ nguồn công khai (TikTok Creative Center), không gắn với danh tính người dùng nào.</li>
+      </ul>
+
+      <h3>Nơi lưu trữ</h3>
+      <p>Toàn bộ token và tệp media được lưu <strong>cục bộ trên máy tính của chủ sở hữu</strong> (ví dụ trong file <code>tiktok_tokens.json</code>). Không có máy chủ bên thứ ba nào lưu trữ hay xử lý dữ liệu này.</p>
+
+      <h3>Chia sẻ dữ liệu</h3>
+      <p>Ứng dụng <strong>không bán, không chia sẻ, không chuyển giao</strong> bất kỳ dữ liệu nào cho bên thứ ba. Token chỉ được dùng để gọi trực tiếp API chính thức của TikTok nhằm đăng video thay cho chủ sở hữu.</p>
+
+      <h3>Thời gian lưu giữ &amp; xoá dữ liệu</h3>
+      <p>Token được lưu cho đến khi chủ sở hữu chủ động xoá file cục bộ hoặc thu hồi quyền truy cập của app trong phần cài đặt tài khoản TikTok (<em>Settings → Security → Manage apps</em>).</p>
+
+      <h3>Liên hệ</h3>
+      <p>Mọi câu hỏi về chính sách này xin liên hệ: <code>andxh58chn@gmail.com</code></p>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <span>Đăng video cá nhân — công cụ cá nhân, phi thương mại</span>
+  <span class="mono">v1.0</span>
+</footer>
+
+</body>
+</html>
